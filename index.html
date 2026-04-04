@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Quiz matematyczny - odejmowanie ✏️</title>
+<title>Quiz matematyczny - odejmowanie sposobem szkolnym</title>
 
 <style>
 * {
@@ -35,7 +35,7 @@ h1 {
 
 .quiz-box {
     width: 100%;
-    max-width: 560px;
+    max-width: 640px;
     margin: 0 auto;
     background: #ffffff;
     border-radius: 22px;
@@ -56,7 +56,7 @@ h1 {
     font-weight: 800;
     color: #1d3557;
     margin-bottom: 18px;
-    min-height: 90px;
+    min-height: 70px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -66,26 +66,62 @@ h1 {
 .answer-box {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
+    text-align: left;
 }
 
-#answerInput {
-    width: 100%;
-    padding: 18px 16px;
+.step-card {
+    background: #f7fbff;
+    border: 2px solid #cfe8ff;
     border-radius: 18px;
+    padding: 14px;
+}
+
+.step-label {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: #24507a;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.math-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 800;
+    color: #17324d;
+    text-align: center;
+}
+
+.math-input {
+    width: 90px;
+    min-width: 90px;
+    padding: 12px 8px;
+    border-radius: 14px;
     border: 3px solid #90caf9;
-    font-size: 32px;
+    font-size: 28px;
     text-align: center;
     outline: none;
-    background: #fafdff;
+    background: #ffffff;
     color: #123;
     font-weight: 800;
-    letter-spacing: 6px;
 }
 
-#answerInput:focus {
+.math-input:focus {
     border-color: #42a5f5;
     box-shadow: 0 0 0 4px rgba(66, 165, 245, 0.15);
+}
+
+.button-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 4px;
 }
 
 button {
@@ -114,19 +150,19 @@ button:active {
     background: #29b6f6;
 }
 
+#nextBtn {
+    background: #26a69a;
+}
+
 #startBtn {
     margin-top: 16px;
     background: #1976d2;
 }
 
-#nextBtn {
-    background: #26a69a;
-}
-
 .feedback {
     margin-top: 16px;
     min-height: 42px;
-    font-size: 24px;
+    font-size: 23px;
     line-height: 1.4;
     font-weight: 800;
     white-space: pre-line;
@@ -147,6 +183,14 @@ button:active {
     font-weight: 800;
     color: #1565c0;
     white-space: pre-line;
+}
+
+.example {
+    margin-top: 10px;
+    font-size: 16px;
+    color: #5b7288;
+    line-height: 1.5;
+    text-align: center;
 }
 
 .hidden {
@@ -173,13 +217,22 @@ button:active {
 
     #question {
         font-size: 30px;
-        min-height: 80px;
     }
 
-    #answerInput {
-        font-size: 28px;
-        padding: 16px 12px;
-        letter-spacing: 4px;
+    .step-label {
+        font-size: 16px;
+    }
+
+    .math-line {
+        font-size: 20px;
+        gap: 6px;
+    }
+
+    .math-input {
+        width: 78px;
+        min-width: 78px;
+        font-size: 24px;
+        padding: 10px 6px;
     }
 
     button {
@@ -190,7 +243,7 @@ button:active {
 
     .feedback,
     .score {
-        font-size: 22px;
+        font-size: 21px;
     }
 
     .progress {
@@ -203,26 +256,54 @@ button:active {
 <body>
 
 <h1>➖ Quiz matematyczny ➖</h1>
-<p class="subtitle">Odejmowanie liczb 2-cyfrowych · Klasa 2</p>
+<p class="subtitle">Odejmowanie sposobem szkolnym · Klasa 2</p>
 
 <div class="quiz-box">
     <div class="progress" id="progress">Quiz czeka na start</div>
     <div id="question">Kliknij START!</div>
 
     <div class="answer-box hidden" id="answerArea">
-        <input
-            id="answerInput"
-            type="text"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            placeholder="Wpisz wynik"
-            autocomplete="off"
-            autocorrect="off"
-            autocapitalize="off"
-            spellcheck="false"
-        >
-        <button id="submitBtn" onclick="checkAnswer()">SPRAWDŹ</button>
-        <button id="nextBtn" class="hidden" onclick="goNext()">DALEJ</button>
+        <div class="step-card">
+            <label class="step-label" id="step1Label">Krok 1</label>
+            <div class="math-line">
+                <span id="step1Start">48</span>
+                <span>-</span>
+                <span id="step1Minus">20</span>
+                <span>=</span>
+                <input id="step1Input" class="math-input" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+            </div>
+        </div>
+
+        <div class="step-card">
+            <label class="step-label" id="step2Label">Krok 2</label>
+            <div class="math-line">
+                <span id="step2Start">28</span>
+                <span>-</span>
+                <span id="step2Minus">5</span>
+                <span>=</span>
+                <input id="step2Input" class="math-input" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+            </div>
+        </div>
+
+        <div class="step-card">
+            <label class="step-label">Wynik końcowy</label>
+            <div class="math-line">
+                <span id="finalStart">48</span>
+                <span>-</span>
+                <span id="finalMinus">25</span>
+                <span>=</span>
+                <input id="finalInput" class="math-input" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+            </div>
+        </div>
+
+        <div class="button-row">
+            <button id="submitBtn" onclick="checkAnswer()">SPRAWDŹ</button>
+            <button id="nextBtn" class="hidden" onclick="goNext()">DALEJ</button>
+        </div>
+
+        <div class="example" id="exampleText">
+            Przykład: 48 - 25 = 48 - 20 = 28, potem 28 - 5 = 23
+        </div>
     </div>
 
     <div class="feedback" id="feedback"></div>
@@ -232,60 +313,60 @@ button:active {
 
 <script>
 const allQuestions = [
-    { question: "54 - 12 =", answer: 42 },
-    { question: "67 - 23 =", answer: 44 },
-    { question: "81 - 30 =", answer: 51 },
-    { question: "75 - 14 =", answer: 61 },
-    { question: "92 - 41 =", answer: 51 },
-    { question: "63 - 21 =", answer: 42 },
-    { question: "58 - 16 =", answer: 42 },
-    { question: "70 - 22 =", answer: 48 },
-    { question: "84 - 32 =", answer: 52 },
-    { question: "66 - 24 =", answer: 42 },
+    { a: 54, b: 12 },
+    { a: 67, b: 23 },
+    { a: 81, b: 30 },
+    { a: 75, b: 14 },
+    { a: 92, b: 41 },
+    { a: 63, b: 21 },
+    { a: 58, b: 16 },
+    { a: 70, b: 22 },
+    { a: 84, b: 32 },
+    { a: 66, b: 24 },
 
-    { question: "73 - 11 =", answer: 62 },
-    { question: "88 - 35 =", answer: 53 },
-    { question: "95 - 42 =", answer: 53 },
-    { question: "64 - 13 =", answer: 51 },
-    { question: "79 - 27 =", answer: 52 },
-    { question: "82 - 21 =", answer: 61 },
-    { question: "57 - 15 =", answer: 42 },
-    { question: "69 - 18 =", answer: 51 },
-    { question: "91 - 39 =", answer: 52 },
-    { question: "76 - 24 =", answer: 52 },
+    { a: 73, b: 11 },
+    { a: 88, b: 35 },
+    { a: 95, b: 42 },
+    { a: 64, b: 13 },
+    { a: 79, b: 27 },
+    { a: 82, b: 21 },
+    { a: 57, b: 15 },
+    { a: 69, b: 18 },
+    { a: 91, b: 39 },
+    { a: 76, b: 24 },
 
-    { question: "83 - 31 =", answer: 52 },
-    { question: "62 - 20 =", answer: 42 },
-    { question: "94 - 43 =", answer: 51 },
-    { question: "71 - 19 =", answer: 52 },
-    { question: "86 - 25 =", answer: 61 },
-    { question: "74 - 23 =", answer: 51 },
-    { question: "68 - 26 =", answer: 42 },
-    { question: "89 - 37 =", answer: 52 },
-    { question: "93 - 32 =", answer: 61 },
-    { question: "65 - 14 =", answer: 51 },
+    { a: 83, b: 31 },
+    { a: 62, b: 20 },
+    { a: 94, b: 43 },
+    { a: 71, b: 19 },
+    { a: 86, b: 25 },
+    { a: 74, b: 23 },
+    { a: 68, b: 26 },
+    { a: 89, b: 37 },
+    { a: 93, b: 32 },
+    { a: 65, b: 14 },
 
-    { question: "87 - 36 =", answer: 51 },
-    { question: "72 - 20 =", answer: 52 },
-    { question: "96 - 35 =", answer: 61 },
-    { question: "78 - 27 =", answer: 51 },
-    { question: "85 - 33 =", answer: 52 },
-    { question: "61 - 19 =", answer: 42 },
-    { question: "90 - 39 =", answer: 51 },
-    { question: "77 - 25 =", answer: 52 },
-    { question: "98 - 37 =", answer: 61 },
-    { question: "53 - 11 =", answer: 42 },
+    { a: 87, b: 36 },
+    { a: 72, b: 20 },
+    { a: 96, b: 35 },
+    { a: 78, b: 27 },
+    { a: 85, b: 33 },
+    { a: 61, b: 19 },
+    { a: 90, b: 39 },
+    { a: 77, b: 25 },
+    { a: 98, b: 37 },
+    { a: 53, b: 11 },
 
-    { question: "80 - 29 =", answer: 51 },
-    { question: "97 - 45 =", answer: 52 },
-    { question: "92 - 31 =", answer: 61 },
-    { question: "56 - 14 =", answer: 42 },
-    { question: "84 - 33 =", answer: 51 },
-    { question: "99 - 47 =", answer: 52 },
-    { question: "73 - 12 =", answer: 61 },
-    { question: "67 - 16 =", answer: 51 },
-    { question: "88 - 46 =", answer: 42 },
-    { question: "75 - 23 =", answer: 52 }
+    { a: 80, b: 29 },
+    { a: 97, b: 45 },
+    { a: 92, b: 31 },
+    { a: 56, b: 14 },
+    { a: 84, b: 33 },
+    { a: 99, b: 47 },
+    { a: 73, b: 12 },
+    { a: 67, b: 16 },
+    { a: 88, b: 46 },
+    { a: 75, b: 23 }
 ];
 
 let gameQuestions = [];
@@ -296,12 +377,25 @@ let checked = false;
 const progress = document.getElementById("progress");
 const question = document.getElementById("question");
 const answerArea = document.getElementById("answerArea");
-const answerInput = document.getElementById("answerInput");
-const submitBtn = document.getElementById("submitBtn");
-const nextBtn = document.getElementById("nextBtn");
 const feedback = document.getElementById("feedback");
 const scoreDiv = document.getElementById("score");
 const startBtn = document.getElementById("startBtn");
+const submitBtn = document.getElementById("submitBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+const step1Label = document.getElementById("step1Label");
+const step2Label = document.getElementById("step2Label");
+
+const step1Start = document.getElementById("step1Start");
+const step1Minus = document.getElementById("step1Minus");
+const step2Start = document.getElementById("step2Start");
+const step2Minus = document.getElementById("step2Minus");
+const finalStart = document.getElementById("finalStart");
+const finalMinus = document.getElementById("finalMinus");
+
+const step1Input = document.getElementById("step1Input");
+const step2Input = document.getElementById("step2Input");
+const finalInput = document.getElementById("finalInput");
 
 function shuffleArray(array) {
     const copy = [...array];
@@ -310,6 +404,20 @@ function shuffleArray(array) {
         [copy[i], copy[j]] = [copy[j], copy[i]];
     }
     return copy;
+}
+
+function getParts(q) {
+    const tens = Math.floor(q.b / 10) * 10;
+    const ones = q.b % 10;
+    const afterTens = q.a - tens;
+    const result = q.a - q.b;
+
+    return {
+        tens,
+        ones,
+        afterTens,
+        result
+    };
 }
 
 function startQuiz() {
@@ -336,46 +444,84 @@ function showQuestion() {
     }
 
     const q = gameQuestions[current];
+    const parts = getParts(q);
+
     progress.innerText = "Pytanie " + (current + 1) + " z " + gameQuestions.length;
-    question.innerText = q.question;
-    answerInput.value = "";
-    answerInput.disabled = false;
+    question.innerText = q.a + " - " + q.b + " = ?";
+
+    step1Label.innerText = "Krok 1: odejmij dziesiątki";
+    step2Label.innerText = "Krok 2: odejmij jedności";
+
+    step1Start.innerText = q.a;
+    step1Minus.innerText = parts.tens;
+
+    step2Start.innerText = parts.afterTens;
+    step2Minus.innerText = parts.ones;
+
+    finalStart.innerText = q.a;
+    finalMinus.innerText = q.b;
+
+    step1Input.value = "";
+    step2Input.value = "";
+    finalInput.value = "";
+
+    step1Input.disabled = false;
+    step2Input.disabled = false;
+    finalInput.disabled = false;
+
     feedback.innerText = "";
     feedback.className = "feedback";
+
     submitBtn.classList.remove("hidden");
     nextBtn.classList.add("hidden");
+
     checked = false;
 
     setTimeout(() => {
-        answerInput.focus();
+        step1Input.focus();
     }, 100);
 }
 
 function checkAnswer() {
     if (checked) return;
 
-    const userValue = answerInput.value.trim();
+    const q = gameQuestions[current];
+    const parts = getParts(q);
 
-    if (userValue === "") {
-        feedback.innerText = "✏️ Wpisz wynik";
+    const v1 = step1Input.value.trim();
+    const v2 = step2Input.value.trim();
+    const v3 = finalInput.value.trim();
+
+    if (v1 === "" || v2 === "" || v3 === "") {
+        feedback.innerText = "✏️ Uzupełnij wszystkie pola";
         feedback.className = "feedback bad";
         return;
     }
 
     checked = true;
 
-    const correctAnswer = gameQuestions[current].answer;
+    const ok1 = Number(v1) === parts.afterTens;
+    const ok2 = Number(v2) === parts.result;
+    const ok3 = Number(v3) === parts.result;
 
-    answerInput.disabled = true;
+    step1Input.disabled = true;
+    step2Input.disabled = true;
+    finalInput.disabled = true;
+
     submitBtn.classList.add("hidden");
     nextBtn.classList.remove("hidden");
 
-    if (Number(userValue) === correctAnswer) {
+    if (ok1 && ok2 && ok3) {
         score++;
-        feedback.innerText = "✅ Brawo! Dobrze!";
+        feedback.innerText = "✅ Brawo! Dobrze rozwiązane.";
         feedback.className = "feedback good";
     } else {
-        feedback.innerText = "❌ Nie tym razem.\nPoprawny wynik to: " + correctAnswer;
+        feedback.innerText =
+            "❌ Sprawdź rozwiązanie:\n" +
+            q.a + " - " + q.b + " = " +
+            q.a + " - " + parts.tens + " - " + parts.ones +
+            " = " + parts.afterTens + " - " + parts.ones +
+            " = " + parts.result;
         feedback.className = "feedback bad";
     }
 }
@@ -409,11 +555,21 @@ function showResult() {
     startBtn.innerText = "ZAGRAJ JESZCZE RAZ";
 }
 
-answerInput.addEventListener("input", function () {
-    this.value = this.value.replace(/[^0-9]/g, "");
+[step1Input, step2Input, finalInput].forEach(input => {
+    input.addEventListener("input", function() {
+        this.value = this.value.replace(/[^0-9]/g, "");
+    });
 });
 
-answerInput.addEventListener("keydown", function(event) {
+step1Input.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") step2Input.focus();
+});
+
+step2Input.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") finalInput.focus();
+});
+
+finalInput.addEventListener("keydown", function(event) {
     if (event.key === "Enter") {
         if (!checked) {
             checkAnswer();
