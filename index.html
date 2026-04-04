@@ -2,512 +2,196 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Quiz matematyczny - odejmowanie sposobem szkolnym</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz matematyczny</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
-
 body {
-    margin: 0;
-    padding: 14px;
-    font-family: Arial, Helvetica, sans-serif;
-    background: linear-gradient(to bottom, #dff6ff, #f7fcff);
-    color: #333;
+    font-family: Arial, sans-serif;
+    background: #e3f2fd;
     text-align: center;
-}
-
-h1 {
-    margin: 12px 0 10px;
-    color: #1976d2;
-    font-size: 30px;
-    line-height: 1.2;
-}
-
-.subtitle {
-    margin: 0 0 18px;
-    font-size: 18px;
-    color: #3b5f7a;
-    font-weight: 700;
+    padding: 10px;
 }
 
 .quiz-box {
-    width: 100%;
-    max-width: 760px;
-    margin: 0 auto;
-    background: #ffffff;
-    border-radius: 22px;
-    padding: 22px 16px 24px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-}
-
-.progress {
-    margin-bottom: 14px;
-    font-size: 18px;
-    font-weight: 700;
-    color: #1565c0;
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
 }
 
 #question {
-    font-size: 36px;
-    line-height: 1.3;
-    font-weight: 800;
-    color: #1d3557;
-    margin-bottom: 18px;
-    min-height: 70px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px;
+    font-size: 34px;
+    font-weight: bold;
+    margin: 20px 0;
 }
 
-.answer-box {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.card {
-    background: #f7fbff;
-    border: 2px solid #cfe8ff;
-    border-radius: 18px;
-    padding: 16px;
-}
-
-.card-title {
-    font-size: 18px;
-    font-weight: 800;
-    color: #24507a;
-    margin-bottom: 12px;
-    line-height: 1.4;
-}
-
-#schoolInput {
-    width: 100%;
-    padding: 18px 16px;
-    border-radius: 18px;
+#display {
+    font-size: 28px;
+    padding: 15px;
     border: 3px solid #90caf9;
-    font-size: 26px;
-    text-align: center;
-    outline: none;
-    background: #ffffff;
-    color: #123;
-    font-weight: 700;
-    line-height: 1.5;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    min-height: 40px;
+    background: #f7fbff;
 }
 
-#schoolInput:focus {
-    border-color: #42a5f5;
-    box-shadow: 0 0 0 4px rgba(66, 165, 245, 0.15);
+.keyboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
 }
 
-.helper {
-    margin-top: 12px;
-    font-size: 16px;
-    color: #5b7288;
-    line-height: 1.5;
-}
-
-.button-row {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-button {
-    width: 100%;
-    border: none;
-    border-radius: 18px;
-    padding: 18px 14px;
+.key {
+    padding: 18px;
     font-size: 22px;
-    line-height: 1.3;
-    font-weight: 700;
-    cursor: pointer;
+    border-radius: 12px;
+    border: none;
+    background: #42a5f5;
     color: white;
-    transition: transform 0.15s ease, opacity 0.15s ease;
-    -webkit-tap-highlight-color: transparent;
 }
 
-button:hover {
-    transform: scale(1.01);
+.key:active {
+    background: #1e88e5;
 }
 
-button:active {
-    transform: scale(0.99);
+.special {
+    background: #ef5350;
 }
 
-#submitBtn {
-    background: #29b6f6;
-}
-
-#nextBtn {
-    background: #26a69a;
-}
-
-#startBtn {
-    margin-top: 16px;
-    background: #1976d2;
+.equal {
+    background: #66bb6a;
 }
 
 .feedback {
-    margin-top: 16px;
-    min-height: 42px;
-    font-size: 23px;
-    line-height: 1.5;
-    font-weight: 800;
-    white-space: pre-line;
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: bold;
 }
 
-.feedback.good {
-    color: #2e7d32;
-}
-
-.feedback.bad {
-    color: #c62828;
-}
-
-.score {
-    margin-top: 18px;
-    font-size: 24px;
-    line-height: 1.4;
-    font-weight: 800;
-    color: #1565c0;
-    white-space: pre-line;
-}
-
-.example {
-    margin-top: 8px;
-    font-size: 16px;
-    color: #5b7288;
-    line-height: 1.6;
-}
-
-.hidden {
-    display: none;
-}
-
-@media (max-width: 480px) {
-    body {
-        padding: 10px;
-    }
-
-    h1 {
-        font-size: 26px;
-    }
-
-    .subtitle {
-        font-size: 16px;
-    }
-
-    .quiz-box {
-        padding: 18px 12px 20px;
-        border-radius: 18px;
-    }
-
-    #question {
-        font-size: 30px;
-    }
-
-    #schoolInput {
-        font-size: 22px;
-        padding: 16px 12px;
-    }
-
-    button {
-        font-size: 20px;
-        padding: 16px 12px;
-        border-radius: 16px;
-    }
-
-    .feedback,
-    .score {
-        font-size: 21px;
-    }
-
-    .progress {
-        font-size: 17px;
-    }
-
-    .card-title {
-        font-size: 16px;
-    }
+button {
+    margin-top: 15px;
+    padding: 14px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: none;
+    background: #1976d2;
+    color: white;
+    width: 100%;
 }
 </style>
 </head>
 
 <body>
 
-<h1>➖ Quiz matematyczny ➖</h1>
-<p class="subtitle">Odejmowanie sposobem szkolnym · Klasa 2</p>
+<h2>➖ Odejmowanie szkolne</h2>
 
 <div class="quiz-box">
-    <div class="progress" id="progress">Quiz czeka na start</div>
-    <div id="question">Kliknij START!</div>
+    <div id="question">START</div>
+    <div id="display"></div>
 
-    <div class="answer-box hidden" id="answerArea">
-        <div class="card">
-            <div class="card-title">Wpisz całe rozwiązanie sposobem szkolnym</div>
-            <input
-                id="schoolInput"
-                type="text"
-                placeholder="np. 48-20-5=28-5=23"
-                autocomplete="off"
-                autocorrect="off"
-                autocapitalize="off"
-                spellcheck="false"
-            >
-            <div class="helper">
-                Wpisz cały zapis z użyciem znaków <strong>-</strong> oraz <strong>=</strong><br>
-                Przykład: <strong>90-20-5=70-5=65</strong>
-            </div>
-            <div class="example" id="exampleText">
-                Rozbij liczbę odjemnika na dziesiątki i jedności.
-            </div>
-        </div>
+    <div class="keyboard">
+        <button class="key" onclick="add('1')">1</button>
+        <button class="key" onclick="add('2')">2</button>
+        <button class="key" onclick="add('3')">3</button>
 
-        <div class="button-row">
-            <button id="submitBtn" onclick="checkAnswer()">SPRAWDŹ</button>
-            <button id="nextBtn" class="hidden" onclick="goNext()">DALEJ</button>
-        </div>
+        <button class="key" onclick="add('4')">4</button>
+        <button class="key" onclick="add('5')">5</button>
+        <button class="key" onclick="add('6')">6</button>
+
+        <button class="key" onclick="add('7')">7</button>
+        <button class="key" onclick="add('8')">8</button>
+        <button class="key" onclick="add('9')">9</button>
+
+        <button class="key" onclick="add('-')">-</button>
+        <button class="key" onclick="add('0')">0</button>
+        <button class="key equal" onclick="add('=')">=</button>
+
+        <button class="key special" onclick="del()">←</button>
     </div>
 
     <div class="feedback" id="feedback"></div>
-    <button id="startBtn" onclick="startQuiz()">START</button>
-    <div class="score" id="score"></div>
+
+    <button onclick="check()">SPRAWDŹ</button>
+    <button onclick="next()">DALEJ</button>
+    <button onclick="start()">START</button>
 </div>
 
 <script>
 const allQuestions = [
-    { a: 54, b: 12 },
-    { a: 67, b: 23 },
-    { a: 81, b: 30 },
-    { a: 75, b: 14 },
-    { a: 92, b: 41 },
-    { a: 63, b: 21 },
-    { a: 58, b: 16 },
-    { a: 70, b: 22 },
-    { a: 84, b: 32 },
-    { a: 66, b: 24 },
-
-    { a: 73, b: 11 },
-    { a: 88, b: 35 },
-    { a: 95, b: 42 },
-    { a: 64, b: 13 },
-    { a: 79, b: 27 },
-    { a: 82, b: 21 },
-    { a: 57, b: 15 },
-    { a: 69, b: 18 },
-    { a: 91, b: 39 },
-    { a: 76, b: 24 },
-
-    { a: 83, b: 31 },
-    { a: 62, b: 20 },
-    { a: 94, b: 43 },
-    { a: 71, b: 19 },
-    { a: 86, b: 25 },
-    { a: 74, b: 23 },
-    { a: 68, b: 26 },
-    { a: 89, b: 37 },
-    { a: 93, b: 32 },
-    { a: 65, b: 14 },
-
-    { a: 87, b: 36 },
-    { a: 72, b: 20 },
-    { a: 96, b: 35 },
-    { a: 78, b: 27 },
-    { a: 85, b: 33 },
-    { a: 61, b: 19 },
-    { a: 90, b: 39 },
-    { a: 77, b: 25 },
-    { a: 98, b: 37 },
-    { a: 53, b: 11 },
-
-    { a: 80, b: 29 },
-    { a: 97, b: 45 },
-    { a: 92, b: 31 },
-    { a: 56, b: 14 },
-    { a: 84, b: 33 },
-    { a: 99, b: 47 },
-    { a: 73, b: 12 },
-    { a: 67, b: 16 },
-    { a: 88, b: 46 },
-    { a: 75, b: 23 }
+{a:48,b:25},{a:90,b:25},{a:67,b:23},{a:84,b:32},{a:75,b:14},
+{a:92,b:41},{a:63,b:21},{a:58,b:16},{a:70,b:22},{a:66,b:24},
+{a:73,b:11},{a:88,b:35},{a:95,b:42},{a:64,b:13},{a:79,b:27},
+{a:82,b:21},{a:57,b:15},{a:69,b:18},{a:91,b:39},{a:76,b:24},
+{a:83,b:31},{a:62,b:20},{a:94,b:43},{a:71,b:19},{a:86,b:25},
+{a:74,b:23},{a:68,b:26},{a:89,b:37},{a:93,b:32},{a:65,b:14},
+{a:87,b:36},{a:72,b:20},{a:96,b:35},{a:78,b:27},{a:85,b:33},
+{a:61,b:19},{a:90,b:39},{a:77,b:25},{a:98,b:37},{a:53,b:11},
+{a:80,b:29},{a:97,b:45},{a:92,b:31},{a:56,b:14},{a:84,b:33},
+{a:99,b:47},{a:73,b:12},{a:67,b:16},{a:88,b:46},{a:75,b:23}
 ];
 
-let gameQuestions = [];
-let current = 0;
-let score = 0;
-let checked = false;
+let game=[];
+let i=0;
+let display=document.getElementById("display");
 
-const progress = document.getElementById("progress");
-const question = document.getElementById("question");
-const answerArea = document.getElementById("answerArea");
-const feedback = document.getElementById("feedback");
-const scoreDiv = document.getElementById("score");
-const startBtn = document.getElementById("startBtn");
-const submitBtn = document.getElementById("submitBtn");
-const nextBtn = document.getElementById("nextBtn");
-const schoolInput = document.getElementById("schoolInput");
+function shuffle(a){return a.sort(()=>0.5-Math.random())}
 
-function shuffleArray(array) {
-    const copy = [...array];
-    for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
+function start(){
+game=shuffle(allQuestions).slice(0,10);
+i=0;
+next();
 }
 
-function getParts(q) {
-    const tens = Math.floor(q.b / 10) * 10;
-    const ones = q.b % 10;
-    const afterTens = q.a - tens;
-    const result = q.a - q.b;
-
-    return { tens, ones, afterTens, result };
+function next(){
+if(i>=game.length){document.getElementById("question").innerText="KONIEC";return;}
+display.innerText="";
+document.getElementById("feedback").innerText="";
+let q=game[i];
+document.getElementById("question").innerText=q.a+" - "+q.b;
 }
 
-function buildCorrectAnswer(q) {
-    const parts = getParts(q);
-
-    if (parts.ones === 0) {
-        return `${q.a}-${parts.tens}=${parts.result}`;
-    }
-
-    return `${q.a}-${parts.tens}-${parts.ones}=${parts.afterTens}-${parts.ones}=${parts.result}`;
+function add(x){
+display.innerText+=x;
 }
 
-function normalizeAnswer(text) {
-    return text
-        .replace(/\s+/g, "")
-        .replace(/−/g, "-")
-        .replace(/–/g, "-")
-        .replace(/—/g, "-")
-        .replace(/＝/g, "=")
-        .trim();
+function del(){
+display.innerText=display.innerText.slice(0,-1);
 }
 
-function startQuiz() {
-    gameQuestions = shuffleArray(allQuestions).slice(0, 10);
-    current = 0;
-    score = 0;
-    checked = false;
+function correct(q){
+let tens=Math.floor(q.b/10)*10;
+let ones=q.b%10;
+let after=q.a-tens;
+let res=q.a-q.b;
 
-    startBtn.style.display = "none";
-    answerArea.classList.remove("hidden");
-    scoreDiv.innerText = "";
-    feedback.innerText = "";
-    feedback.className = "feedback";
-    nextBtn.classList.add("hidden");
-    submitBtn.classList.remove("hidden");
-
-    showQuestion();
+if(ones===0){
+return `${q.a}-${tens}=${res}`;
+}
+return `${q.a}-${tens}-${ones}=${after}-${ones}=${res}`;
 }
 
-function showQuestion() {
-    if (current >= gameQuestions.length) {
-        showResult();
-        return;
-    }
-
-    const q = gameQuestions[current];
-    const parts = getParts(q);
-
-    progress.innerText = "Pytanie " + (current + 1) + " z " + gameQuestions.length;
-    question.innerText = q.a + " - " + q.b + " = ?";
-
-    schoolInput.value = "";
-    schoolInput.disabled = false;
-
-    feedback.innerText = "";
-    feedback.className = "feedback";
-
-    submitBtn.classList.remove("hidden");
-    nextBtn.classList.add("hidden");
-    checked = false;
-
-    const exampleText = document.getElementById("exampleText");
-    if (parts.ones === 0) {
-        exampleText.innerHTML = "Tutaj wystarczy jeden krok, np. <strong>81-30=51</strong>";
-    } else {
-        exampleText.innerHTML = "Rozbij " + q.b + " na <strong>" + parts.tens + "</strong> i <strong>" + parts.ones + "</strong>";
-    }
-
-    setTimeout(() => {
-        schoolInput.focus();
-    }, 100);
+function normalize(t){
+return t.replace(/\s/g,"");
 }
 
-function checkAnswer() {
-    if (checked) return;
+function check(){
+let q=game[i];
+let good=correct(q);
+let user=normalize(display.innerText);
 
-    const q = gameQuestions[current];
-    const correct = buildCorrectAnswer(q);
-    const typed = normalizeAnswer(schoolInput.value);
-
-    if (typed === "") {
-        feedback.innerText = "✏️ Wpisz całe rozwiązanie";
-        feedback.className = "feedback bad";
-        return;
-    }
-
-    checked = true;
-    schoolInput.disabled = true;
-    submitBtn.classList.add("hidden");
-    nextBtn.classList.remove("hidden");
-
-    if (typed === correct) {
-        score++;
-        feedback.innerText = "✅ Brawo! Całe rozwiązanie jest poprawne.";
-        feedback.className = "feedback good";
-    } else {
-        feedback.innerText =
-            "❌ To nie jest dokładnie poprawny zapis.\n" +
-            "Prawidłowo: " + correct;
-        feedback.className = "feedback bad";
-    }
+if(user===good){
+document.getElementById("feedback").innerText="✅ BRAWO";
+}else{
+document.getElementById("feedback").innerText="❌ "+good;
+}
 }
 
-function goNext() {
-    current++;
-    showQuestion();
+function next(){
+i++;
+next();
 }
-
-function showResult() {
-    progress.innerText = "Quiz zakończony";
-    question.innerText = "🎉 Koniec gry!";
-    answerArea.classList.add("hidden");
-    feedback.innerText = "";
-    feedback.className = "feedback";
-
-    let message = "";
-    if (score === 10) {
-        message = "🌟 Mistrz brawlstars w odejmowaniu!";
-    } else if (score >= 8) {
-        message = "👏 Jesteś jak Nita ale z błedami!";
-    } else if (score >= 5) {
-        message = "😊 Zadymiarze radzą sobie lepiej!";
-    } else {
-        message = "💪 Jesteś noobem!";
-    }
-
-    scoreDiv.innerText = "Twój wynik: " + score + "/10\n" + message;
-
-    startBtn.style.display = "block";
-    startBtn.innerText = "Zadymiarzu! Zagraj jeszcze raz";
-}
-
-schoolInput.addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        if (!checked) {
-            checkAnswer();
-        } else {
-            goNext();
-        }
-    }
-});
 </script>
 
 </body>
