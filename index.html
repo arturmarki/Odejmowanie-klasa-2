@@ -55,6 +55,44 @@ h1 {
     min-height: 44px;
 }
 
+#levelBox {
+    background: #f7fbff;
+    border: 2px solid #cfe8ff;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+}
+
+.level-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #24507a;
+    margin-bottom: 10px;
+}
+
+.level-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.level-btn {
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 10px;
+    font-size: 17px;
+    font-weight: 800;
+    color: white;
+    background: #42a5f5;
+    cursor: pointer;
+}
+
+.level-btn.active {
+    background: #1976d2;
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,0.35);
+}
+
 #displayCard {
     background: #f7fbff;
     border: 2px solid #cfe8ff;
@@ -215,7 +253,8 @@ h1 {
         border-radius: 12px;
     }
 
-    .action-btn {
+    .action-btn,
+    .level-btn {
         padding: 13px 10px;
         font-size: 17px;
     }
@@ -237,14 +276,23 @@ h1 {
 
 <div class="quiz-box">
     <div id="progress">Quiz czeka na start</div>
-    <div id="question">Kliknij START!</div>
+    <div id="question">Wybierz poziom i kliknij START</div>
+
+    <div id="levelBox">
+        <div class="level-title">Wybierz poziom</div>
+        <div class="level-buttons">
+            <button class="level-btn active" id="level1Btn" onclick="setLevel(1)">POZIOM 1 · bez przekraczania progu</button>
+            <button class="level-btn" id="level2Btn" onclick="setLevel(2)">POZIOM 2 · z przekraczaniem progu</button>
+            <button class="level-btn" id="level3Btn" onclick="setLevel(3)">POZIOM 3 · mix</button>
+        </div>
+    </div>
 
     <div id="gameArea" class="hidden">
         <div id="displayCard">
             <div id="displayTitle">Wpisz całe rozwiązanie</div>
             <div id="display"></div>
             <div class="helper" id="helperText">
-                Przykład: 48-20-5=28-5=23
+                💡 Rozbij liczbę na dziesiątki i jedności
             </div>
         </div>
 
@@ -337,6 +385,7 @@ const allQuestions = [
     { a: 75, b: 23 }
 ];
 
+let selectedLevel = 1;
 let gameQuestions = [];
 let current = 0;
 let score = 0;
@@ -353,6 +402,22 @@ const checkBtn = document.getElementById("checkBtn");
 const nextBtn = document.getElementById("nextBtn");
 const gameArea = document.getElementById("gameArea");
 const helperText = document.getElementById("helperText");
+const levelBox = document.getElementById("levelBox");
+
+const level1Btn = document.getElementById("level1Btn");
+const level2Btn = document.getElementById("level2Btn");
+const level3Btn = document.getElementById("level3Btn");
+
+function setLevel(level) {
+    selectedLevel = level;
+    level1Btn.classList.remove("active");
+    level2Btn.classList.remove("active");
+    level3Btn.classList.remove("active");
+
+    if (level === 1) level1Btn.classList.add("active");
+    if (level === 2) level2Btn.classList.add("active");
+    if (level === 3) level3Btn.classList.add("active");
+}
 
 function shuffleArray(array) {
     const copy = [...array];
@@ -371,21 +436,40 @@ function getParts(q) {
     return { tens, ones, afterTens, result };
 }
 
+function hasCrossingTen(q) {
+    return (q.a % 10) < (q.b % 10);
+}
+
+function filterQuestionsByLevel() {
+    if (selectedLevel === 1) {
+        return allQuestions.filter(q => !hasCrossingTen(q));
+    }
+    if (selectedLevel === 2) {
+        return allQuestions.filter(q => hasCrossingTen(q));
+    }
+    return allQuestions;
+}
+
 function buildCorrectAnswer(q) {
     const parts = getParts(q);
+
     if (parts.ones === 0) {
         return `${q.a}-${parts.tens}=${parts.result}`;
     }
+
     return `${q.a}-${parts.tens}-${parts.ones}=${parts.afterTens}-${parts.ones}=${parts.result}`;
 }
 
 function startQuiz() {
-    gameQuestions = shuffleArray(allQuestions).slice(0, 10);
+    const pool = filterQuestionsByLevel();
+    gameQuestions = shuffleArray(pool).slice(0, 10);
+
     current = 0;
     score = 0;
     checked = false;
 
     startBtn.classList.add("hidden");
+    levelBox.classList.add("hidden");
     gameArea.classList.remove("hidden");
     scoreEl.innerText = "";
     feedbackEl.innerText = "";
@@ -417,9 +501,9 @@ function showQuestion() {
     nextBtn.classList.add("hidden");
 
     if (parts.ones === 0) {
-        helperText.innerHTML = `Tutaj wystarczy jeden krok, np. <strong>${q.a}-${parts.tens}=${parts.result}</strong>`;
+        helperText.innerHTML = "💡 Odejmij tylko dziesiątki";
     } else {
-        helperText.innerHTML = `Przykład zapisu: <strong>${q.a}-${parts.tens}-${parts.ones}=${parts.afterTens}-${parts.ones}=${parts.result}</strong>`;
+        helperText.innerHTML = "💡 Rozbij liczbę na dziesiątki i jedności";
     }
 }
 
@@ -487,6 +571,12 @@ function showResult() {
     gameArea.classList.add("hidden");
     feedbackEl.innerText = "";
     feedbackEl.className = "feedback";
+    levelBox.classList.remove("hidden");
+
+    let levelName = "";
+    if (selectedLevel === 1) levelName = "Poziom 1";
+    if (selectedLevel === 2) levelName = "Poziom 2";
+    if (selectedLevel === 3) levelName = "Poziom 3";
 
     let message = "";
     if (score === 10) {
@@ -499,7 +589,7 @@ function showResult() {
         message = "💪 Ćwicz dalej i zagraj jeszcze raz!";
     }
 
-    scoreEl.innerText = `Twój wynik: ${score}/10\n${message}`;
+    scoreEl.innerText = `${levelName}\nTwój wynik: ${score}/10\n${message}`;
     startBtn.classList.remove("hidden");
     startBtn.innerText = "ZAGRAJ JESZCZE RAZ";
 }
