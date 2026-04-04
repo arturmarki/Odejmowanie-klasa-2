@@ -2,195 +2,506 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quiz matematyczny</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Quiz matematyczny - odejmowanie sposobem szkolnym</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #e3f2fd;
-    text-align: center;
+    margin: 0;
     padding: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(to bottom, #dff6ff, #f7fcff);
+    text-align: center;
+    color: #1d3557;
+}
+
+h1 {
+    margin: 10px 0 6px;
+    font-size: 28px;
+    color: #1976d2;
+}
+
+.subtitle {
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #4b6b88;
 }
 
 .quiz-box {
-    max-width: 600px;
-    margin: auto;
-    background: white;
-    padding: 20px;
+    max-width: 620px;
+    margin: 0 auto;
+    background: #fff;
     border-radius: 20px;
+    padding: 16px 12px 18px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+}
+
+#progress {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1565c0;
+    margin-bottom: 10px;
 }
 
 #question {
-    font-size: 34px;
-    font-weight: bold;
-    margin: 20px 0;
+    font-size: 32px;
+    font-weight: 800;
+    margin: 12px 0 14px;
+    min-height: 44px;
+}
+
+#displayCard {
+    background: #f7fbff;
+    border: 2px solid #cfe8ff;
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+#displayTitle {
+    font-size: 16px;
+    font-weight: 800;
+    color: #24507a;
+    margin-bottom: 8px;
 }
 
 #display {
-    font-size: 28px;
-    padding: 15px;
+    min-height: 52px;
+    font-size: 24px;
+    line-height: 1.4;
+    padding: 10px 12px;
     border: 3px solid #90caf9;
-    border-radius: 15px;
-    margin-bottom: 15px;
-    min-height: 40px;
-    background: #f7fbff;
+    border-radius: 14px;
+    background: #fff;
+    word-break: break-word;
+    text-align: center;
+    font-weight: 700;
+    color: #123;
+}
+
+.helper {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #5b7288;
 }
 
 .keyboard {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    gap: 8px;
+    margin-top: 12px;
 }
 
 .key {
-    padding: 18px;
-    font-size: 22px;
-    border-radius: 12px;
     border: none;
+    border-radius: 14px;
+    padding: 14px 8px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
     background: #42a5f5;
-    color: white;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .key:active {
-    background: #1e88e5;
+    transform: scale(0.98);
 }
 
-.special {
-    background: #ef5350;
-}
-
-.equal {
+.key.equal {
     background: #66bb6a;
 }
 
-.feedback {
-    margin-top: 15px;
-    font-size: 20px;
-    font-weight: bold;
+.key.special {
+    background: #ef5350;
 }
 
-button {
-    margin-top: 15px;
-    padding: 14px;
-    font-size: 18px;
-    border-radius: 12px;
-    border: none;
-    background: #1976d2;
-    color: white;
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.action-btn {
     width: 100%;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 10px;
+    font-size: 18px;
+    font-weight: 800;
+    color: white;
+    cursor: pointer;
+}
+
+#startBtn {
+    background: #1976d2;
+}
+
+#checkBtn {
+    background: #29b6f6;
+}
+
+#nextBtn {
+    background: #26a69a;
+}
+
+.feedback {
+    min-height: 34px;
+    margin-top: 12px;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.4;
+    white-space: pre-line;
+}
+
+.good {
+    color: #2e7d32;
+}
+
+.bad {
+    color: #c62828;
+}
+
+.score {
+    margin-top: 14px;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.4;
+    white-space: pre-line;
+    color: #1565c0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 8px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .subtitle {
+        font-size: 15px;
+    }
+
+    .quiz-box {
+        padding: 14px 10px 16px;
+        border-radius: 16px;
+    }
+
+    #question {
+        font-size: 28px;
+    }
+
+    #display {
+        font-size: 21px;
+        min-height: 48px;
+    }
+
+    .key {
+        padding: 12px 6px;
+        font-size: 20px;
+        border-radius: 12px;
+    }
+
+    .action-btn {
+        padding: 13px 10px;
+        font-size: 17px;
+    }
+
+    .feedback {
+        font-size: 18px;
+    }
+
+    .score {
+        font-size: 20px;
+    }
 }
 </style>
 </head>
-
 <body>
 
-<h2>➖ Odejmowanie szkolne</h2>
+<h1>➖ Quiz matematyczny ➖</h1>
+<p class="subtitle">Odejmowanie sposobem szkolnym · Klasa 2</p>
 
 <div class="quiz-box">
-    <div id="question">START</div>
-    <div id="display"></div>
+    <div id="progress">Quiz czeka na start</div>
+    <div id="question">Kliknij START!</div>
 
-    <div class="keyboard">
-        <button class="key" onclick="add('1')">1</button>
-        <button class="key" onclick="add('2')">2</button>
-        <button class="key" onclick="add('3')">3</button>
+    <div id="gameArea" class="hidden">
+        <div id="displayCard">
+            <div id="displayTitle">Wpisz całe rozwiązanie</div>
+            <div id="display"></div>
+            <div class="helper" id="helperText">
+                Przykład: 48-20-5=28-5=23
+            </div>
+        </div>
 
-        <button class="key" onclick="add('4')">4</button>
-        <button class="key" onclick="add('5')">5</button>
-        <button class="key" onclick="add('6')">6</button>
+        <div class="keyboard" id="keyboard">
+            <button class="key" onclick="addChar('1')">1</button>
+            <button class="key" onclick="addChar('2')">2</button>
+            <button class="key" onclick="addChar('3')">3</button>
 
-        <button class="key" onclick="add('7')">7</button>
-        <button class="key" onclick="add('8')">8</button>
-        <button class="key" onclick="add('9')">9</button>
+            <button class="key" onclick="addChar('4')">4</button>
+            <button class="key" onclick="addChar('5')">5</button>
+            <button class="key" onclick="addChar('6')">6</button>
 
-        <button class="key" onclick="add('-')">-</button>
-        <button class="key" onclick="add('0')">0</button>
-        <button class="key equal" onclick="add('=')">=</button>
+            <button class="key" onclick="addChar('7')">7</button>
+            <button class="key" onclick="addChar('8')">8</button>
+            <button class="key" onclick="addChar('9')">9</button>
 
-        <button class="key special" onclick="del()">←</button>
+            <button class="key" onclick="addChar('-')">-</button>
+            <button class="key" onclick="addChar('0')">0</button>
+            <button class="key equal" onclick="addChar('=')">=</button>
+
+            <button class="key special" style="grid-column: 1 / span 3;" onclick="deleteChar()">← USUŃ</button>
+        </div>
+
+        <div class="controls">
+            <button id="checkBtn" class="action-btn" onclick="checkAnswer()">SPRAWDŹ</button>
+            <button id="nextBtn" class="action-btn hidden" onclick="nextQuestion()">DALEJ</button>
+        </div>
     </div>
 
-    <div class="feedback" id="feedback"></div>
-
-    <button onclick="check()">SPRAWDŹ</button>
-    <button onclick="next()">DALEJ</button>
-    <button onclick="start()">START</button>
+    <div id="feedback" class="feedback"></div>
+    <button id="startBtn" class="action-btn" onclick="startQuiz()">START</button>
+    <div id="score" class="score"></div>
 </div>
 
 <script>
 const allQuestions = [
-{a:48,b:25},{a:90,b:25},{a:67,b:23},{a:84,b:32},{a:75,b:14},
-{a:92,b:41},{a:63,b:21},{a:58,b:16},{a:70,b:22},{a:66,b:24},
-{a:73,b:11},{a:88,b:35},{a:95,b:42},{a:64,b:13},{a:79,b:27},
-{a:82,b:21},{a:57,b:15},{a:69,b:18},{a:91,b:39},{a:76,b:24},
-{a:83,b:31},{a:62,b:20},{a:94,b:43},{a:71,b:19},{a:86,b:25},
-{a:74,b:23},{a:68,b:26},{a:89,b:37},{a:93,b:32},{a:65,b:14},
-{a:87,b:36},{a:72,b:20},{a:96,b:35},{a:78,b:27},{a:85,b:33},
-{a:61,b:19},{a:90,b:39},{a:77,b:25},{a:98,b:37},{a:53,b:11},
-{a:80,b:29},{a:97,b:45},{a:92,b:31},{a:56,b:14},{a:84,b:33},
-{a:99,b:47},{a:73,b:12},{a:67,b:16},{a:88,b:46},{a:75,b:23}
+    { a: 54, b: 12 },
+    { a: 67, b: 23 },
+    { a: 81, b: 30 },
+    { a: 75, b: 14 },
+    { a: 92, b: 41 },
+    { a: 63, b: 21 },
+    { a: 58, b: 16 },
+    { a: 70, b: 22 },
+    { a: 84, b: 32 },
+    { a: 66, b: 24 },
+
+    { a: 73, b: 11 },
+    { a: 88, b: 35 },
+    { a: 95, b: 42 },
+    { a: 64, b: 13 },
+    { a: 79, b: 27 },
+    { a: 82, b: 21 },
+    { a: 57, b: 15 },
+    { a: 69, b: 18 },
+    { a: 91, b: 39 },
+    { a: 76, b: 24 },
+
+    { a: 83, b: 31 },
+    { a: 62, b: 20 },
+    { a: 94, b: 43 },
+    { a: 71, b: 19 },
+    { a: 86, b: 25 },
+    { a: 74, b: 23 },
+    { a: 68, b: 26 },
+    { a: 89, b: 37 },
+    { a: 93, b: 32 },
+    { a: 65, b: 14 },
+
+    { a: 87, b: 36 },
+    { a: 72, b: 20 },
+    { a: 96, b: 35 },
+    { a: 78, b: 27 },
+    { a: 85, b: 33 },
+    { a: 61, b: 19 },
+    { a: 90, b: 39 },
+    { a: 77, b: 25 },
+    { a: 98, b: 37 },
+    { a: 53, b: 11 },
+
+    { a: 80, b: 29 },
+    { a: 97, b: 45 },
+    { a: 92, b: 31 },
+    { a: 56, b: 14 },
+    { a: 84, b: 33 },
+    { a: 99, b: 47 },
+    { a: 73, b: 12 },
+    { a: 67, b: 16 },
+    { a: 88, b: 46 },
+    { a: 75, b: 23 }
 ];
 
-let game=[];
-let i=0;
-let display=document.getElementById("display");
+let gameQuestions = [];
+let current = 0;
+let score = 0;
+let checked = false;
+let displayValue = "";
 
-function shuffle(a){return a.sort(()=>0.5-Math.random())}
+const progressEl = document.getElementById("progress");
+const questionEl = document.getElementById("question");
+const displayEl = document.getElementById("display");
+const feedbackEl = document.getElementById("feedback");
+const scoreEl = document.getElementById("score");
+const startBtn = document.getElementById("startBtn");
+const checkBtn = document.getElementById("checkBtn");
+const nextBtn = document.getElementById("nextBtn");
+const gameArea = document.getElementById("gameArea");
+const helperText = document.getElementById("helperText");
 
-function start(){
-game=shuffle(allQuestions).slice(0,10);
-i=0;
-next();
+function shuffleArray(array) {
+    const copy = [...array];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
 }
 
-function next(){
-if(i>=game.length){document.getElementById("question").innerText="KONIEC";return;}
-display.innerText="";
-document.getElementById("feedback").innerText="";
-let q=game[i];
-document.getElementById("question").innerText=q.a+" - "+q.b;
+function getParts(q) {
+    const tens = Math.floor(q.b / 10) * 10;
+    const ones = q.b % 10;
+    const afterTens = q.a - tens;
+    const result = q.a - q.b;
+    return { tens, ones, afterTens, result };
 }
 
-function add(x){
-display.innerText+=x;
+function buildCorrectAnswer(q) {
+    const parts = getParts(q);
+    if (parts.ones === 0) {
+        return `${q.a}-${parts.tens}=${parts.result}`;
+    }
+    return `${q.a}-${parts.tens}-${parts.ones}=${parts.afterTens}-${parts.ones}=${parts.result}`;
 }
 
-function del(){
-display.innerText=display.innerText.slice(0,-1);
+function startQuiz() {
+    gameQuestions = shuffleArray(allQuestions).slice(0, 10);
+    current = 0;
+    score = 0;
+    checked = false;
+
+    startBtn.classList.add("hidden");
+    gameArea.classList.remove("hidden");
+    scoreEl.innerText = "";
+    feedbackEl.innerText = "";
+    feedbackEl.className = "feedback";
+
+    showQuestion();
 }
 
-function correct(q){
-let tens=Math.floor(q.b/10)*10;
-let ones=q.b%10;
-let after=q.a-tens;
-let res=q.a-q.b;
+function showQuestion() {
+    if (current >= gameQuestions.length) {
+        showResult();
+        return;
+    }
 
-if(ones===0){
-return `${q.a}-${tens}=${res}`;
-}
-return `${q.a}-${tens}-${ones}=${after}-${ones}=${res}`;
+    const q = gameQuestions[current];
+    const parts = getParts(q);
+
+    progressEl.innerText = `Pytanie ${current + 1} z ${gameQuestions.length}`;
+    questionEl.innerText = `${q.a} - ${q.b} = ?`;
+
+    displayValue = "";
+    renderDisplay();
+
+    checked = false;
+    feedbackEl.innerText = "";
+    feedbackEl.className = "feedback";
+
+    checkBtn.classList.remove("hidden");
+    nextBtn.classList.add("hidden");
+
+    if (parts.ones === 0) {
+        helperText.innerHTML = `Tutaj wystarczy jeden krok, np. <strong>${q.a}-${parts.tens}=${parts.result}</strong>`;
+    } else {
+        helperText.innerHTML = `Przykład zapisu: <strong>${q.a}-${parts.tens}-${parts.ones}=${parts.afterTens}-${parts.ones}=${parts.result}</strong>`;
+    }
 }
 
-function normalize(t){
-return t.replace(/\s/g,"");
+function renderDisplay() {
+    displayEl.innerText = displayValue || " ";
 }
 
-function check(){
-let q=game[i];
-let good=correct(q);
-let user=normalize(display.innerText);
-
-if(user===good){
-document.getElementById("feedback").innerText="✅ BRAWO";
-}else{
-document.getElementById("feedback").innerText="❌ "+good;
-}
+function addChar(char) {
+    if (checked) return;
+    displayValue += char;
+    renderDisplay();
 }
 
-function next(){
-i++;
-next();
+function deleteChar() {
+    if (checked) return;
+    displayValue = displayValue.slice(0, -1);
+    renderDisplay();
+}
+
+function normalizeAnswer(text) {
+    return text
+        .replace(/\s+/g, "")
+        .replace(/−/g, "-")
+        .replace(/–/g, "-")
+        .replace(/—/g, "-")
+        .replace(/＝/g, "=")
+        .trim();
+}
+
+function checkAnswer() {
+    if (checked) return;
+
+    const q = gameQuestions[current];
+    const correct = buildCorrectAnswer(q);
+    const typed = normalizeAnswer(displayValue);
+
+    if (typed === "") {
+        feedbackEl.innerText = "✏️ Wpisz całe rozwiązanie";
+        feedbackEl.className = "feedback bad";
+        return;
+    }
+
+    checked = true;
+    checkBtn.classList.add("hidden");
+    nextBtn.classList.remove("hidden");
+
+    if (typed === correct) {
+        score++;
+        feedbackEl.innerText = "✅ Brawo! Całe rozwiązanie jest poprawne.";
+        feedbackEl.className = "feedback good";
+    } else {
+        feedbackEl.innerText = "❌ Prawidłowo: " + correct;
+        feedbackEl.className = "feedback bad";
+    }
+}
+
+function nextQuestion() {
+    current++;
+    showQuestion();
+}
+
+function showResult() {
+    progressEl.innerText = "Quiz zakończony";
+    questionEl.innerText = "🎉 Koniec gry!";
+    gameArea.classList.add("hidden");
+    feedbackEl.innerText = "";
+    feedbackEl.className = "feedback";
+
+    let message = "";
+    if (score === 10) {
+        message = "🌟 Mistrz odejmowania sposobem szkolnym!";
+    } else if (score >= 8) {
+        message = "👏 Świetnie!";
+    } else if (score >= 5) {
+        message = "😊 Dobrze sobie radzisz!";
+    } else {
+        message = "💪 Ćwicz dalej i zagraj jeszcze raz!";
+    }
+
+    scoreEl.innerText = `Twój wynik: ${score}/10\n${message}`;
+    startBtn.classList.remove("hidden");
+    startBtn.innerText = "ZAGRAJ JESZCZE RAZ";
 }
 </script>
 
