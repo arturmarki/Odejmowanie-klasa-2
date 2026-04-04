@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Quiz matematyczny - odejmowanie ✏️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 14px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(to bottom, #dff6ff, #f7fcff);
+    color: #333;
+    text-align: center;
+}
+
+h1 {
+    margin: 12px 0 10px;
+    color: #1976d2;
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.subtitle {
+    margin: 0 0 18px;
+    font-size: 18px;
+    color: #3b5f7a;
+    font-weight: 700;
+}
+
+.quiz-box {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 22px 16px 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.progress {
+    margin-bottom: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1565c0;
+}
+
+#question {
+    font-size: 34px;
+    line-height: 1.3;
+    font-weight: 800;
+    color: #1d3557;
+    margin-bottom: 18px;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+}
+
+.answer-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#answerInput {
+    width: 100%;
+    padding: 18px 16px;
+    border-radius: 18px;
+    border: 3px solid #90caf9;
+    font-size: 32px;
+    text-align: center;
+    outline: none;
+    background: #fafdff;
+    color: #123;
+    font-weight: 800;
+    letter-spacing: 6px;
+}
+
+#answerInput:focus {
+    border-color: #42a5f5;
+    box-shadow: 0 0 0 4px rgba(66, 165, 245, 0.15);
+}
+
+button {
+    width: 100%;
+    border: none;
+    border-radius: 18px;
+    padding: 18px 14px;
+    font-size: 22px;
+    line-height: 1.3;
+    font-weight: 700;
+    cursor: pointer;
+    color: white;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+    transform: scale(1.01);
+}
+
+button:active {
+    transform: scale(0.99);
+}
+
+#submitBtn {
+    background: #29b6f6;
+}
+
+#startBtn {
+    margin-top: 16px;
+    background: #1976d2;
+}
+
+#nextBtn {
+    background: #26a69a;
+}
+
+.feedback {
+    margin-top: 16px;
+    min-height: 42px;
+    font-size: 24px;
+    line-height: 1.4;
+    font-weight: 800;
+    white-space: pre-line;
+}
+
+.feedback.good {
+    color: #2e7d32;
+}
+
+.feedback.bad {
+    color: #c62828;
+}
+
+.score {
+    margin-top: 18px;
+    font-size: 24px;
+    line-height: 1.4;
+    font-weight: 800;
+    color: #1565c0;
+    white-space: pre-line;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+
+    .quiz-box {
+        padding: 18px 12px 20px;
+        border-radius: 18px;
+    }
+
+    #question {
+        font-size: 30px;
+        min-height: 80px;
+    }
+
+    #answerInput {
+        font-size: 28px;
+        padding: 16px 12px;
+        letter-spacing: 4px;
+    }
+
+    button {
+        font-size: 20px;
+        padding: 16px 12px;
+        border-radius: 16px;
+    }
+
+    .feedback,
+    .score {
+        font-size: 22px;
+    }
+
+    .progress {
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>➖ Quiz matematyczny ➖</h1>
+<p class="subtitle">Odejmowanie liczb 2-cyfrowych · Klasa 2</p>
+
+<div class="quiz-box">
+    <div class="progress" id="progress">Quiz czeka na start</div>
+    <div id="question">Kliknij START!</div>
+
+    <div class="answer-box hidden" id="answerArea">
+        <input
+            id="answerInput"
+            type="text"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            placeholder="Wpisz wynik"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+        >
+        <button id="submitBtn" onclick="checkAnswer()">SPRAWDŹ</button>
+        <button id="nextBtn" class="hidden" onclick="goNext()">DALEJ</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+    <button id="startBtn" onclick="startQuiz()">START</button>
+    <div class="score" id="score"></div>
+</div>
+
+<script>
+const allQuestions = [
+    { question: "54 - 12 =", answer: 42 },
+    { question: "67 - 23 =", answer: 44 },
+    { question: "81 - 30 =", answer: 51 },
+    { question: "75 - 14 =", answer: 61 },
+    { question: "92 - 41 =", answer: 51 },
+    { question: "63 - 21 =", answer: 42 },
+    { question: "58 - 16 =", answer: 42 },
+    { question: "70 - 22 =", answer: 48 },
+    { question: "84 - 32 =", answer: 52 },
+    { question: "66 - 24 =", answer: 42 },
+
+    { question: "73 - 11 =", answer: 62 },
+    { question: "88 - 35 =", answer: 53 },
+    { question: "95 - 42 =", answer: 53 },
+    { question: "64 - 13 =", answer: 51 },
+    { question: "79 - 27 =", answer: 52 },
+    { question: "82 - 21 =", answer: 61 },
+    { question: "57 - 15 =", answer: 42 },
+    { question: "69 - 18 =", answer: 51 },
+    { question: "91 - 39 =", answer: 52 },
+    { question: "76 - 24 =", answer: 52 },
+
+    { question: "83 - 31 =", answer: 52 },
+    { question: "62 - 20 =", answer: 42 },
+    { question: "94 - 43 =", answer: 51 },
+    { question: "71 - 19 =", answer: 52 },
+    { question: "86 - 25 =", answer: 61 },
+    { question: "74 - 23 =", answer: 51 },
+    { question: "68 - 26 =", answer: 42 },
+    { question: "89 - 37 =", answer: 52 },
+    { question: "93 - 32 =", answer: 61 },
+    { question: "65 - 14 =", answer: 51 },
+
+    { question: "87 - 36 =", answer: 51 },
+    { question: "72 - 20 =", answer: 52 },
+    { question: "96 - 35 =", answer: 61 },
+    { question: "78 - 27 =", answer: 51 },
+    { question: "85 - 33 =", answer: 52 },
+    { question: "61 - 19 =", answer: 42 },
+    { question: "90 - 39 =", answer: 51 },
+    { question: "77 - 25 =", answer: 52 },
+    { question: "98 - 37 =", answer: 61 },
+    { question: "53 - 11 =", answer: 42 },
+
+    { question: "80 - 29 =", answer: 51 },
+    { question: "97 - 45 =", answer: 52 },
+    { question: "92 - 31 =", answer: 61 },
+    { question: "56 - 14 =", answer: 42 },
+    { question: "84 - 33 =", answer: 51 },
+    { question: "99 - 47 =", answer: 52 },
+    { question: "73 - 12 =", answer: 61 },
+    { question: "67 - 16 =", answer: 51 },
+    { question: "88 - 46 =", answer: 42 },
+    { question: "75 - 23 =", answer: 52 }
+];
+
+let gameQuestions = [];
+let current = 0;
+let score = 0;
+let checked = false;
+
+const progress = document.getElementById("progress");
+const question = document.getElementById("question");
+const answerArea = document.getElementById("answerArea");
+const answerInput = document.getElementById("answerInput");
+const submitBtn = document.getElementById("submitBtn");
+const nextBtn = document.getElementById("nextBtn");
+const feedback = document.getElementById("feedback");
+const scoreDiv = document.getElementById("score");
+const startBtn = document.getElementById("startBtn");
+
+function shuffleArray(array) {
+    const copy = [...array];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+function startQuiz() {
+    gameQuestions = shuffleArray(allQuestions).slice(0, 10);
+    current = 0;
+    score = 0;
+    checked = false;
+
+    startBtn.style.display = "none";
+    answerArea.classList.remove("hidden");
+    scoreDiv.innerText = "";
+    feedback.innerText = "";
+    feedback.className = "feedback";
+    nextBtn.classList.add("hidden");
+    submitBtn.classList.remove("hidden");
+
+    showQuestion();
+}
+
+function showQuestion() {
+    if (current >= gameQuestions.length) {
+        showResult();
+        return;
+    }
+
+    const q = gameQuestions[current];
+    progress.innerText = "Pytanie " + (current + 1) + " z " + gameQuestions.length;
+    question.innerText = q.question;
+    answerInput.value = "";
+    answerInput.disabled = false;
+    feedback.innerText = "";
+    feedback.className = "feedback";
+    submitBtn.classList.remove("hidden");
+    nextBtn.classList.add("hidden");
+    checked = false;
+
+    setTimeout(() => {
+        answerInput.focus();
+    }, 100);
+}
+
+function checkAnswer() {
+    if (checked) return;
+
+    const userValue = answerInput.value.trim();
+
+    if (userValue === "") {
+        feedback.innerText = "✏️ Wpisz wynik";
+        feedback.className = "feedback bad";
+        return;
+    }
+
+    checked = true;
+
+    const correctAnswer = gameQuestions[current].answer;
+
+    answerInput.disabled = true;
+    submitBtn.classList.add("hidden");
+    nextBtn.classList.remove("hidden");
+
+    if (Number(userValue) === correctAnswer) {
+        score++;
+        feedback.innerText = "✅ Brawo! Dobrze!";
+        feedback.className = "feedback good";
+    } else {
+        feedback.innerText = "❌ Nie tym razem.\nPoprawny wynik to: " + correctAnswer;
+        feedback.className = "feedback bad";
+    }
+}
+
+function goNext() {
+    current++;
+    showQuestion();
+}
+
+function showResult() {
+    progress.innerText = "Quiz zakończony";
+    question.innerText = "🎉 Koniec gry!";
+    answerArea.classList.add("hidden");
+    feedback.innerText = "";
+    feedback.className = "feedback";
+
+    let message = "";
+    if (score === 10) {
+        message = "🌟 Mistrz odejmowania!";
+    } else if (score >= 8) {
+        message = "👏 Świetnie!";
+    } else if (score >= 5) {
+        message = "😊 Dobrze sobie radzisz!";
+    } else {
+        message = "💪 Ćwicz dalej i spróbuj jeszcze raz!";
+    }
+
+    scoreDiv.innerText = "Twój wynik: " + score + "/10\n" + message;
+
+    startBtn.style.display = "block";
+    startBtn.innerText = "ZAGRAJ JESZCZE RAZ";
+}
+
+answerInput.addEventListener("input", function () {
+    this.value = this.value.replace(/[^0-9]/g, "");
+});
+
+answerInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        if (!checked) {
+            checkAnswer();
+        } else {
+            goNext();
+        }
+    }
+});
+</script>
+
+</body>
+</html>
